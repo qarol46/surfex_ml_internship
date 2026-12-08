@@ -1,0 +1,818 @@
+<?xml version="1.0" ?>
+<robot name="surfex_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find realsense2_description)/urdf/_d435.urdf.xacro" />
+  <xacro:include filename="gazebo_control.xacro"/>
+
+  <link name="base_footprint"/>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.03 0.0 0.15" rpy="0 0 0"/>
+      <mass value="5.0"/>
+      <inertia ixx="0.45" iyy="0.55" izz="0.65" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 -1.5708"/>
+      <geometry>
+        <mesh filename="file://$(find asump_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name=""><color rgba="0.1 0.1 0.1 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 -1.5708"/>
+      <geometry>
+        <mesh filename="file://$(find asump_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/> 
+  </joint>
+
+  <link name="body_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="3"/>
+      <inertia ixx="0.35" iyy="0.4" izz="0.35" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find asump_description)/meshes/body_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name=""><color rgba="1 1 1 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find asump_description)/meshes/body_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_to_body_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="body_link"/>
+    <origin xyz="0.0 0.0 0.1445" rpy="0 0 0"/> 
+  </joint>
+
+  <link name="face_sensor_panel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.5708 0 -1.5708"/>
+      <mass value="0.4"/>
+      <inertia ixx="0.000511" iyy="0.011306" izz="0.011176" ixy="-3e-05" iyz="-2.8e-05" ixz="1.1e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 -1.5708"/>
+      <geometry><mesh filename="file://$(find asump_description)/meshes/face_sensor_panel.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name=""><color rgba="1 0.4318 0 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 -1.5708"/>
+      <geometry><mesh filename="file://$(find asump_description)/meshes/face_sensor_panel.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="face_sensors_mount_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="face_sensor_panel"/>
+    <origin xyz="0.4625 0.0 0.0" rpy="0 0 0"/>
+  </joint>
+    
+  <link name="face_left_us_sensor_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0437"/>
+      <inertia ixx="1.591e-5" ixy="0.0" ixz="-1.311e-6"
+               iyy="1.267e-5" iyz="0.0"
+               izz="1.167e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find asump_description)/meshes/ultrasonic_sensor.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name=""><color rgba="0.2 0.2 0.2 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find asump_description)/meshes/ultrasonic_sensor.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="face_left_us_sensor_joint" type="fixed">
+    <parent link="face_sensor_panel"/>
+    <child link="face_left_us_sensor_link"/>
+    <origin xyz="0.02845 0.121508 0.018" rpy="0 0.5236 0"/>
+  </joint>
+
+  <link name="face_right_us_sensor_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0437"/>
+      <inertia ixx="1.591e-5" ixy="0.0" ixz="-1.311e-6"
+               iyy="1.267e-5" iyz="0.0"
+               izz="1.167e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find asump_description)/meshes/ultrasonic_sensor.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name=""><color rgba="0.2 0.2 0.2 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find asump_description)/meshes/ultrasonic_sensor.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="face_right_us_sensor_joint" type="fixed">
+    <parent link="face_sensor_panel"/>
+    <child link="face_right_us_sensor_link"/>
+    <origin xyz="0.02845 -0.121508 0.018" rpy="0 0.5236 0"/>
+  </joint>
+
+  <link name="laser">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.2"/>
+      <inertia ixx="0.000577" iyy="0.000577" izz="0.00083" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="file://$(find asump_description)/meshes/lidar_link.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name=""><color rgba="0.1 0.1 0.1 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="file://$(find asump_description)/meshes/lidar_link.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="laser"/>
+    <origin xyz="0.1425 0.0 0.373" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:sensor_d435 parent="face_sensor_panel" name="face_camera" use_nominal_extrinsics="true">
+    <origin xyz="0.02 0.0 0.01" rpy="0 0 0"/>
+  </xacro:sensor_d435>
+
+  <xacro:macro name="wheel" params="prefix xyz rpy">
+    <link name="${prefix}_wheel_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.5"/>
+        <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0"/>
+      </inertial>
+      
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find asump_description)/meshes/wheel_link.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name=""><color rgba="0.2 0.2 0.2 1.0"/></material>
+      </visual>
+      
+      <!-- ИСПРАВЛЕНО: rpy="1.570796" (ровно 90 градусов), радиус 0.1 как в плагине -->
+      <collision>
+        <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+        <geometry>
+          <cylinder radius="0.1" length="0.04"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${prefix}_wheel_link"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.1" friction="0.1"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:wheel prefix="fl" xyz="0.314 0.2519 0" rpy="0 0 0"/>
+  <xacro:wheel prefix="fr" xyz="0.314 -0.2519 0" rpy="0 0 0"/>
+  <xacro:wheel prefix="rl" xyz="-0.314 0.2519 0" rpy="0 0 0"/>
+  <xacro:wheel prefix="rr" xyz="-0.314 -0.2519 0" rpy="0 0 0"/>
+
+  <link name="drive_left_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.005" iyy="0.005" izz="0.005" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry>
+        <cylinder radius="0.11" length="0.05"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.05"/>
+      </geometry>
+      <material name=""><color rgba="0.2 0.2 0.2 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="drive_left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="drive_left_wheel_link"/>
+    <origin xyz="0.0 0.2519 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="drive_right_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.005" iyy="0.005" izz="0.005" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry>
+        <cylinder radius="0.11" length="0.05"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.570796 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.05"/>
+      </geometry>
+      <material name=""><color rgba="0.2 0.2 0.2 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="drive_right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="drive_right_wheel_link"/>
+    <origin xyz="0.0 -0.2519 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <xacro:macro name="ultrasonic_mount" params="prefix xyz rpy">
+    <link name="${prefix}_us_mount_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.0437"/>
+        <inertia ixx="1.591e-5" ixy="0.0" ixz="-1.311e-6"
+                 iyy="1.267e-5" iyz="0.0"
+                 izz="1.167e-5"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find asump_description)/meshes/ultrasonic_mount.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="plastic_material"><color rgba="0.85 0.85 0.85 1.0"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find asump_description)/meshes/ultrasonic_mount.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}_us_mount_joint" type="fixed">
+      <parent link="body_link"/>
+      <child link="${prefix}_us_mount_link"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+    </joint>
+
+    <link name="${prefix}_us_sensor_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.0437"/>
+        <inertia ixx="1.591e-5" ixy="0.0" ixz="-1.311e-6"
+                 iyy="1.267e-5" iyz="0.0"
+                 izz="1.167e-5"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find asump_description)/meshes/ultrasonic_sensor.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name=""><color rgba="0.2 0.2 0.2 1.0"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find asump_description)/meshes/ultrasonic_sensor.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}_us_sensor_joint" type="fixed">
+      <parent link="${prefix}_us_mount_link"/>
+      <child link="${prefix}_us_sensor_link"/>
+      <origin xyz="0.02845 0 0.018" rpy="0 0.5236 0"/>
+    </joint>
+
+  </xacro:macro>
+
+  <xacro:ultrasonic_mount prefix="left1" xyz="0.2615 0.24 0" rpy="0 0 1.5078" />
+  <xacro:ultrasonic_mount prefix="left2" xyz="-0.2995 0.24 0" rpy="0 0 1.5078" />
+  <xacro:ultrasonic_mount prefix="right1" xyz="0.2615 -0.24 0" rpy="0 0 -1.5078" />
+  <xacro:ultrasonic_mount prefix="right2" xyz="-0.2995 -0.24 0" rpy="0 0 -1.5078" />
+
+  <xacro:macro name="ultrasonic_mount_down" params="prefix xyz rpy">
+    <link name="${prefix}_us_mount_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.0437"/>
+        <inertia ixx="1.591e-5" ixy="0.0" ixz="-1.311e-6"
+                 iyy="1.267e-5" iyz="0.0"
+                 izz="1.167e-5"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find asump_description)/meshes/ultrasonic_mount_down.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="plastic_material"><color rgba="0.85 0.85 0.85 1.0"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find asump_description)/meshes/ultrasonic_mount_down.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}_us_mount_joint" type="fixed">
+      <parent link="body_link"/>
+      <child link="${prefix}_us_mount_link"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+    </joint>
+
+    <link name="${prefix}_us_sensor_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.0437"/>
+        <inertia ixx="1.591e-5" ixy="0.0" ixz="-1.311e-6"
+                 iyy="1.267e-5" iyz="0.0"
+                 izz="1.167e-5"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find asump_description)/meshes/ultrasonic_sensor.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name=""><color rgba="0.2 0.2 0.2 1.0"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="file://$(find asump_description)/meshes/ultrasonic_sensor.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}_us_sensor_joint" type="fixed">
+      <parent link="${prefix}_us_mount_link"/>
+      <child link="${prefix}_us_sensor_link"/>
+      <origin xyz="-0.022453 0 -0.028" rpy="0 2.0944 0"/>
+    </joint>
+
+  </xacro:macro>
+
+  <xacro:ultrasonic_mount_down prefix="back_left" xyz="-0.36 0.125 -0.03" rpy="0 0 0" />
+  <xacro:ultrasonic_mount_down prefix="back_right" xyz="-0.36 -0.125 -0.03" rpy="0 0 0" />
+
+  <link name="back_sensor_panel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.4"/>
+      <inertia ixx="0.000511" iyy="0.011306" izz="0.011176" ixy="-3e-05" iyz="-2.8e-05" ixz="1.1e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="file://$(find asump_description)/meshes/back_sensor_panel.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name=""><color rgba="1 0.4318 0 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="file://$(find asump_description)/meshes/back_sensor_panel.stl" scale="0.001 0.001 0.001"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="back_sensors_mount_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="back_sensor_panel"/>
+    <origin xyz="-0.3925 0.0 0.298" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:sensor_d435 parent="back_sensor_panel" name="back_camera" use_nominal_extrinsics="true">
+    <origin xyz="-0.005 0 0.01" rpy="0 0 3.1415"/>
+  </xacro:sensor_d435>
+
+  <link name="cam_left_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.020"/>
+      <inertia ixx="1.0e-6" ixy="0.0" ixz="0.0"
+               iyy="5.4167e-7" iyz="0.0"
+               izz="5.4167e-7"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5707963 0"/>
+      <geometry>
+        <cylinder radius="0.010" length="0.005"/>
+      </geometry>
+      <material name="camera_material">
+        <color rgba="0.15 0.15 0.18 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.5707963 0"/>
+      <geometry>
+        <cylinder radius="0.010" length="0.005"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="cam_left_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="cam_left_link"/>
+    <origin xyz="-0.2925 0.275 0.273" rpy="0 0 1.5708"/>
+  </joint>
+
+ <link name="cam_right_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.020"/>
+      <inertia ixx="1.0e-6" ixy="0.0" ixz="0.0"
+               iyy="5.4167e-7" iyz="0.0"
+               izz="5.4167e-7"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5707963 0"/>
+      <geometry>
+        <cylinder radius="0.010" length="0.005"/>
+      </geometry>
+      <material name="camera_material">
+        <color rgba="0.15 0.15 0.18 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.5707963 0"/>
+      <geometry>
+        <cylinder radius="0.010" length="0.005"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="cam_right_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="cam_right_link"/>
+    <origin xyz="-0.2925 -0.275 0.273" rpy="0 0 -1.5708"/>
+  </joint>
+
+  <link name="imu_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.05 0.03"/>
+      </geometry>
+      <material name="Grey">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.05 0.03"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0.01"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="body_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="laser">
+    <sensor name="lidar_sensor" type="gpu_lidar">
+      <topic>/scan</topic>
+      <update_rate>10</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.1</min>
+          <max>10.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+    </sensor>
+  </gazebo>
+
+  <link name="asump0/base_footprint/lidar_sensor"/>
+
+  <joint name="gz_lidar_joint" type="fixed">
+    <parent link="laser"/>
+    <child link="asump0/base_footprint/lidar_sensor"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="face_left_us_sensor_link">
+    <sensor type="gpu_lidar" name="face_left_us_sensor">
+      <topic>face_left_us/scan</topic>
+      <update_rate>10</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>1</samples>
+            <min_angle>-0.05</min_angle>
+            <max_angle>0.05</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.02</min>
+          <max>4.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <always_on>true</always_on>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="face_right_us_sensor_link">
+    <sensor type="gpu_lidar" name="face_right_us_sensor">
+      <topic>face_right_us/scan</topic>
+      <update_rate>10</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>1</samples>
+            <min_angle>-0.05</min_angle>
+            <max_angle>0.05</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.02</min>
+          <max>4.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <always_on>true</always_on>
+    </sensor>
+  </gazebo>
+
+  <link name="asump0/base_footprint/face_left_us_sensor"/>
+
+  <joint name="gz_face_left_us_joint" type="fixed">
+    <parent link="face_left_us_sensor_link"/>
+    <child link="asump0/base_footprint/face_left_us_sensor"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="asump0/base_footprint/face_right_us_sensor"/>
+
+  <joint name="gz_face_right_us_joint" type="fixed">
+    <parent link="face_right_us_sensor_link"/>
+    <child link="asump0/base_footprint/face_right_us_sensor"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  
+  <xacro:macro name="gazebo_us_sensor" params="link_name gz_link_name topic_name">
+    <gazebo reference="${link_name}">
+      <sensor type="gpu_lidar" name="${topic_name}_sensor">
+        <topic>${topic_name}/scan</topic>
+        <update_rate>10</update_rate>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>1</samples>
+              <min_angle>-0.05</min_angle>
+              <max_angle>0.05</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.02</min>
+            <max>4.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </ray>
+        <always_on>true</always_on>
+      </sensor>
+    </gazebo>
+
+    <link name="${gz_link_name}"/>
+
+    <joint name="gz_${topic_name}_joint" type="fixed">
+      <parent link="${link_name}"/>
+      <child link="${gz_link_name}"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:gazebo_us_sensor link_name="left1_us_sensor_link" gz_link_name="asump0/base_footprint/left1_us_sensor" topic_name="left1_us" />
+  <xacro:gazebo_us_sensor link_name="left2_us_sensor_link" gz_link_name="asump0/base_footprint/left2_us_sensor" topic_name="left2_us" />
+  <xacro:gazebo_us_sensor link_name="right1_us_sensor_link" gz_link_name="asump0/base_footprint/right1_us_sensor" topic_name="right1_us" />
+  <xacro:gazebo_us_sensor link_name="right2_us_sensor_link" gz_link_name="asump0/base_footprint/right2_us_sensor" topic_name="right2_us" />
+  <xacro:gazebo_us_sensor link_name="back_left_us_sensor_link" gz_link_name="asump0/base_footprint/back_left_us_sensor" topic_name="back_left_us" />
+  <xacro:gazebo_us_sensor link_name="back_right_us_sensor_link" gz_link_name="asump0/base_footprint/back_right_us_sensor" topic_name="back_right_us" />
+
+  <gazebo reference="face_camera_color_frame">
+    <sensor type="camera" name="face_camera_color">
+      <topic>face_camera/color/image_raw</topic>
+      <update_rate>30</update_rate>
+      <camera>
+        <horizontal_fov>1.204</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+      </camera>
+      <always_on>true</always_on>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="face_camera_depth_frame">
+    <sensor type="depth_camera" name="face_camera_depth">
+      <topic>face_camera/depth/image_rect_raw</topic>
+      <update_rate>30</update_rate>
+      <camera>
+        <horizontal_fov>1.204</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R_FLOAT32</format>
+        </image>
+      </camera>
+      <always_on>true</always_on>
+    </sensor>
+  </gazebo>
+
+  <link name="asump0/base_footprint/face_camera_color"/>
+
+  <joint name="gz_face_camera_joint" type="fixed">
+    <parent link="face_camera_color_frame"/>
+    <child link="asump0/base_footprint/face_camera_color"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+  <link name="asump0/base_footprint/face_camera_depth"/>
+
+  <joint name="gz_face_camera_depth_joint" type="fixed">
+    <parent link="face_camera_depth_frame"/>
+    <child link="asump0/base_footprint/face_camera_depth"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+  <gazebo reference="back_camera_color_frame">
+    <sensor type="camera" name="back_camera_color">
+      <topic>back_camera/color/image_raw</topic>
+      <update_rate>30</update_rate>
+      <camera>
+        <horizontal_fov>1.204</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+      </camera>
+      <always_on>true</always_on>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="back_camera_depth_frame">
+    <sensor type="depth_camera" name="back_camera_depth">
+      <topic>back_camera/depth/image_rect_raw</topic>
+      <update_rate>30</update_rate>
+      <camera>
+        <horizontal_fov>1.204</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R_FLOAT32</format>
+        </image>
+      </camera>
+      <always_on>true</always_on>
+    </sensor>
+  </gazebo>
+
+  <link name="asump0/base_footprint/back_camera_color"/>
+
+  <joint name="gz_back_camera_joint" type="fixed">
+    <parent link="back_camera_color_frame"/>
+    <child link="asump0/base_footprint/back_camera_color"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+  <link name="asump0/base_footprint/back_camera_depth"/>
+
+  <joint name="gz_back_camera_depth_joint" type="fixed">
+    <parent link="back_camera_depth_frame"/>
+    <child link="asump0/base_footprint/back_camera_depth"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+  <gazebo reference="cam_left_link">
+    <sensor type="camera" name="cam_left_sensor">
+      <topic>cam_left/image_raw</topic>
+      <update_rate>30</update_rate>
+      <camera>
+        <horizontal_fov>1.047</horizontal_fov> <!-- 60 градусов -->
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+      </camera>
+      <always_on>true</always_on>
+    </sensor>
+  </gazebo>
+
+  <link name="asump0/base_footprint/cam_left_sensor"/>
+
+  <joint name="gz_cam_left_joint" type="fixed">
+    <parent link="cam_left_link"/>
+    <child link="asump0/base_footprint/cam_left_sensor"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+  <gazebo reference="cam_right_link">
+    <sensor type="camera" name="cam_right_sensor">
+      <topic>cam_right/image_raw</topic>
+      <update_rate>30</update_rate>
+      <camera>
+        <horizontal_fov>1.047</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+      </camera>
+      <always_on>true</always_on>
+    </sensor>
+  </gazebo>
+
+  <link name="asump0/base_footprint/cam_right_sensor"/>
+
+  <joint name="gz_cam_right_joint" type="fixed">
+    <parent link="cam_right_link"/>
+    <child link="asump0/base_footprint/cam_right_sensor"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <imu>
+        <angular_velocity>
+          <x><noise type="gaussian"><stddev>0.001</stddev></noise></x>
+          <y><noise type="gaussian"><stddev>0.001</stddev></noise></y>
+          <z><noise type="gaussian"><stddev>0.001</stddev></noise></z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><noise type="gaussian"><stddev>0.01</stddev></noise></x>
+          <y><noise type="gaussian"><stddev>0.01</stddev></noise></y>
+          <z><noise type="gaussian"><stddev>0.01</stddev></noise></z>
+        </linear_acceleration>
+      </imu>
+      <topic>imu/data</topic>
+    </sensor>
+  </gazebo>
+
+
+  <link name="asump0/base_footprint/imu"/>
+
+  <joint name="gz_imu_joint" type="fixed">
+    <parent link="imu_link"/>
+    <child link="asump0/base_footprint/imu"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+</robot>

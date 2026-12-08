@@ -1,0 +1,55 @@
+# Параметры RTAB-Map SLAM, вариант с ОДНОЙ (фронтальной) камерой.
+# Используется при use_rear_camera:=false.
+/**:
+  ros__parameters:
+    # --- Frames ---
+    frame_id: base_footprint
+    odom_frame_id: odom
+    publish_tf: true
+
+    # --- Подписки ---
+    subscribe_rgbd: true
+    subscribe_scan: true
+    # Одна камера: rtabmap подписывается на единственный топик rgbd_image
+    # от ноды rgbd_sync_front.
+    rgbd_cameras: 1
+    approx_sync: true
+    sync_queue_size: 20
+
+    # --- Одометрия (TF от lidar_odometry_node) ---
+    odom_tf_linear_variance: 0.001
+    odom_tf_angular_variance: 0.001
+
+    # --- RTAB-Map core ---
+    RGBD/NeighborLinkRefining: "true"
+    RGBD/ProximityBySpace: "true"
+    RGBD/ProximityByTime: "false"
+    RGBD/ProximityPathMaxNeighbors: "10"
+    RGBD/OptimizeFromGraphEnd: "false"
+    RGBD/OptimizeMaxError: "2.5"
+    RGBD/LocalRadius: "2"
+
+    # --- Регистрация ---
+    Reg/Strategy: "2"
+    Reg/Force3DoF: "true"
+    Icp/CorrespondenceRatio: "0.3"
+    Icp/Strategy: "0"
+    Icp/PointToPlane: "false"
+    Icp/MaxCorrespondenceDistance: "0.15"
+    Icp/VoxelSize: "0.05"
+
+    # --- Occupancy grid ---
+    # 0 = только laser scan, 1 = только камеры, 2 = оба источника.
+    Grid/Sensor: "2"
+    # RangeMax ограничивает ray tracing ОБОИХ сенсоров; ставьте под
+    # реальную дальность лидара, иначе на карте останутся серые области.
+    Grid/RangeMax: "8.0"
+    Grid/MinClusterSize: "10"
+    Grid/RayTracing: "true"
+    Grid/MinGroundHeight: "0.05"
+    Grid/MaxObstacleHeight: "1.2"
+    Grid/CellSize: "0.05"
+
+    # --- Память / облако ---
+    Mem/STMSize: "30"
+    cloud_voxel_size: "0.2"

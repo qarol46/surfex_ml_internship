@@ -1,0 +1,2 @@
+# Сюда scripts/save_map.sh складывает 2D-карту (asump_map.pgm/.yaml).
+# База asump.db для режима локализации копируется сюда вручную (см. README).
