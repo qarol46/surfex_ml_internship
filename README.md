@@ -11,7 +11,11 @@ src/
 ├── asump_sim/            # мир Gazebo (склад), модели, мост ros_gz, launch симуляции
 └── asump_localization/   # RTAB-Map SLAM: launch, параметры, ноды lidar_odometry и pose_initializer
 scripts/
-└── save_map.sh           # сохранение построенной карты
+├── save_map.sh           # сохранение построенной карты
+├── build_image.sh        # сборка Docker-образа
+├── run_container.sh      # запуск контейнера (с пробросом GUI)
+└── exec_container.sh     # новый терминал в запущенном контейнере
+Dockerfile                # образ: ROS 2 Jazzy + зависимости + собранный workspace
 ```
 
 ## Требования
@@ -52,6 +56,49 @@ source install/setup.bash
 
 `source install/setup.bash` нужно выполнять в каждом новом терминале
 (или добавьте строку в `~/.bashrc`).
+
+## Запуск в Docker
+
+Вместо установки ROS на хост можно собрать образ на базе `ros:jazzy-ros-base`
+со всеми зависимостями и уже собранным workspace. Требуется только Docker.
+
+1. Сборка образа (выполняется один раз, занимает продолжительное время):
+
+   ```bash
+   scripts/build_image.sh
+   ```
+
+2. Запуск контейнера `surfex_sim` с пробросом GUI (Gazebo, RViz отображаются
+   на хосте через X11):
+
+   ```bash
+   scripts/run_container.sh
+   ```
+
+   Внутри контейнера ROS и workspace уже прописаны в `.bashrc`, можно сразу:
+
+   ```bash
+   ros2 launch asump_sim launch_sim.launch.py
+   ```
+
+3. Дополнительные терминалы в том же контейнере (для SLAM, телеуправления,
+   сохранения карты):
+
+   ```bash
+   scripts/exec_container.sh
+   ```
+
+Каталоги `src/` и `scripts/` монтируются с хоста, поэтому правки исходников и
+сохранённые карты (`src/asump_localization/maps/`) доступны на хосте сразу.
+После изменения C++-кода или ресурсов пакета пересоберите его внутри
+контейнера:
+
+```bash
+cd /ros2_ws && colcon build --symlink-install --packages-select <пакет>
+```
+
+> При первом запуске симуляции в контейнере Gazebo скачивает модели с
+> Gazebo Fuel — контейнеру нужен интернет (используется `--network host`).
 
 ## Запуск симуляции
 
