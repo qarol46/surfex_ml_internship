@@ -263,6 +263,92 @@
     <axis xyz="0 1 0"/>
   </joint>
 
+  <link name="left_brush_link">
+    <inertial>
+      <origin xyz="0.098 0.0 -0.1172" rpy="0 0 1.5708"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.098 0.0 -0.1172" rpy="0 0 1.5708"/>
+      <geometry>
+        <mesh filename="file://$(find asump_description)/meshes/brush.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name=""><color rgba="0.1 0.1 0.1 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.098 0.0 -0.1172" rpy="0 0 1.5708"/>
+      <geometry>
+        <mesh filename="file://$(find asump_description)/meshes/brush.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.115 0.0 -0.1488" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.19" length="0.005"/>
+      </geometry>
+      <material name=""><color rgba="0.8 0.6 0.1 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.115 0.0 -0.1488" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.19" length="0.005"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="right_brush_link">
+    <inertial>
+      <origin xyz="0.098 0.0 -0.1172" rpy="0 0 1.5708"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.098 0.0 -0.1172" rpy="0 0 1.5708"/>
+      <geometry>
+        <mesh filename="file://$(find asump_description)/meshes/brush.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name=""><color rgba="0.1 0.1 0.1 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.098 0.0 -0.1172" rpy="0 0 1.5708"/>
+      <geometry>
+        <mesh filename="file://$(find asump_description)/meshes/brush.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.115 0.0 -0.1488" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.19" length="0.005"/>
+      </geometry>
+      <material name=""><color rgba="0.8 0.6 0.1 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.115 0.0 -0.1488" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.19" length="0.005"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="left_brush_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="left_brush_link"/>
+    <origin xyz="0.52 0.1945 0.0745" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.855" upper="0" effort="10.0" velocity="10.0"/>
+    <dynamics damping="0.1" friction="0.1"/>
+  </joint>
+
+  <joint name="right_brush_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="right_brush_link"/>
+    <origin xyz="0.52 -0.1945 0.0745" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.855" upper="0" effort="10.0" velocity="10.0"/>
+    <dynamics damping="0.1" friction="0.1"/>
+  </joint>
+
   <xacro:macro name="ultrasonic_mount" params="prefix xyz rpy">
     <link name="${prefix}_us_mount_link">
       <inertial>

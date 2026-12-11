@@ -43,7 +43,7 @@ def generate_launch_description():
         executable='joint_state_publisher',
         name='joint_state_publisher',
         output='screen',
-        condition=UnlessCondition(use_ros2_control)
+        condition=IfCondition(use_ros2_control)
     )
 
     node_joint_state_publisher_gui = Node(
@@ -76,7 +76,7 @@ def generate_launch_description():
             description='Использовать ros2_control если true'),
         DeclareLaunchArgument(
             'use_rviz',
-            default_value='false',
+            default_value='true',
             description='Использовать rviz если true'),
 
         node_robot_state_publisher,
