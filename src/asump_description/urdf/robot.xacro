@@ -266,7 +266,7 @@
   <link name="left_brush_link">
     <inertial>
       <origin xyz="0.098 0.0 -0.1172" rpy="0 0 1.5708"/>
-      <mass value="0.5"/>
+      <mass value="0.12"/>
       <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
@@ -300,7 +300,7 @@
   <link name="right_brush_link">
     <inertial>
       <origin xyz="0.098 0.0 -0.1172" rpy="0 0 1.5708"/>
-      <mass value="0.5"/>
+      <mass value="0.12"/>
       <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>

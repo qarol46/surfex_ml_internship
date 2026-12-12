@@ -38,6 +38,30 @@
             <joint_name>rr_wheel_joint</joint_name>
             <joint_name>drive_left_wheel_joint</joint_name>
             <joint_name>drive_right_wheel_joint</joint_name>
+            <joint_name>left_brush_joint</joint_name>
+            <joint_name>right_brush_joint</joint_name>
+        </plugin>
+
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>left_brush_joint</joint_name>
+            <topic>left_brush_cmd</topic>
+            <initial_position>0.0</initial_position>
+            <p_gain>100.0</p_gain>
+            <i_gain>0.0</i_gain>
+            <d_gain>10.0</d_gain>
+            <cmd_max>10.0</cmd_max>
+            <cmd_min>-10.0</cmd_min>
+        </plugin>
+
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>right_brush_joint</joint_name>
+            <topic>right_brush_cmd</topic>
+            <initial_position>0.0</initial_position>
+            <p_gain>100.0</p_gain>
+            <i_gain>0.0</i_gain>
+            <d_gain>10.0</d_gain>
+            <cmd_max>10.0</cmd_max>
+            <cmd_min>-10.0</cmd_min>
         </plugin>
     </gazebo>
 

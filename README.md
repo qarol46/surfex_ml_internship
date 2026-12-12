@@ -9,7 +9,8 @@
 src/
 ├── asump_description/    # URDF/xacro модель робота, меши
 ├── asump_sim/            # мир Gazebo (склад), модели, мост ros_gz, launch симуляции
-└── asump_localization/   # RTAB-Map SLAM: launch, параметры, ноды lidar_odometry и pose_initializer
+├── asump_localization/   # RTAB-Map SLAM: launch, параметры, ноды lidar_odometry и pose_initializer
+└── asump_teleop/         # клавиатурное управление: движение + синхронное поднятие/опускание щёток
 scripts/
 ├── save_map.sh           # сохранение построенной карты
 ├── build_image.sh        # сборка Docker-образа
@@ -32,7 +33,6 @@ sudo apt install -y \
   python3-colcon-common-extensions \
   ros-jazzy-ros-gz \
   ros-jazzy-rtabmap-ros \
-  ros-jazzy-teleop-twist-keyboard \
   ros-jazzy-nav2-map-server \
   ros-jazzy-realsense2-description \
   ros-jazzy-pcl-ros
@@ -50,7 +50,7 @@ rosdep install --from-paths src/surfex_ml_internship/src --ignore-src -r -y
 ```bash
 cd ~/ros2_ws
 source /opt/ros/jazzy/setup.bash
-colcon build --symlink-install --packages-select asump_description asump_sim asump_localization
+colcon build --symlink-install --packages-select asump_description asump_sim asump_localization asump_teleop
 source install/setup.bash
 ```
 
@@ -122,11 +122,23 @@ ros2 launch asump_sim launch_sim.launch.py
 
 ```bash
 source ~/ros2_ws/install/setup.bash
-ros2 run teleop_twist_keyboard teleop_twist_keyboard
+ros2 run asump_teleop teleop_keyboard
 ```
 
 Нода публикует в `/cmd_vel`, мост передаёт команды в Gazebo. Управление —
-клавиши `i`/`j`/`l`/`,` (вперёд/влево/вправо/назад), скорость — `q`/`z`.
+клавиши `i`/`j`/`l`/`,` (вперёд/влево/вправо/назад, также диагонали
+`u`/`o`/`m`/`.`), `k` — стоп, скорость — `q`/`z` (обе), `w`/`x` (линейная),
+`e`/`c` (угловая).
+
+Щётки управляются синхронно позиционными контроллерами
+(`gz-sim-joint-position-controller-system`, топики `/left_brush_cmd` и
+`/right_brush_cmd` типа `std_msgs/Float64`):
+- `b` — опустить щётки в рабочее положение (нижний предел `-1.855` рад);
+- `n` — поднять щётки в транспортное положение (`0` рад).
+
+Пределы соответствуют ограничениям `left_brush_joint`/`right_brush_joint`
+в URDF; их можно переопределить параметрами ноды `brush_down_position` и
+`brush_up_position`.
 
 ## Построение карты (RTAB-Map)
 
